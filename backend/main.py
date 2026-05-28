@@ -51,10 +51,7 @@ app = FastAPI(
 )
 
 # CORS — allow localhost 3000-3002 and 127.0.0.1 variants
-origins = [
-    "http://localhost:3000", "http://localhost:3001", "http://localhost:3002",
-    "http://127.0.0.1:3000", "http://127.0.0.1:3001", "http://127.0.0.1:3002",
-]
+origins =  os.getenv("CORS_ORIGINS", "").split(",")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
